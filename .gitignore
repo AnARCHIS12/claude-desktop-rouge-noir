@@ -1,3 +1,6 @@
 .env
 *.log
 .DS_Store
+# Types écrits par Claude Code au chargement du mod
+.claude-plugin/types/
+tsconfig.json

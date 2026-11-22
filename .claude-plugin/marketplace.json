@@ -1,0 +1,6 @@
+{
+  "name": "claude-desktop-rouge-noir",
+  "owner": { "name": "AnARCHIS12" },
+  "description": "Theme rouge et noir libertaire pour les sessions Claude Code de Claude Desktop.",
+  "plugins": [{ "name": "rouge-noir", "source": "./" }]
+}

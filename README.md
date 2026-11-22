@@ -6,48 +6,63 @@
   <img src="docs/assets/badge-status.svg" alt="status"> <img src="docs/assets/badge-version.svg" alt="version"> <img src="docs/assets/badge-license.svg" alt="license"> <img src="docs/assets/badge-compat.svg" alt="compat">
 </p>
 
-<p align="center"><a href="README.md">Esperanto</a> · <a href="docs/i18n/README.fr.md">Français</a> · <a href="docs/i18n/README.en.md">English</a> · <a href="docs/i18n/README.es.md">Español</a></p>
+**Esperanto** · [Français](docs/i18n/README.fr.md) · [English](docs/i18n/README.en.md) · [Español](docs/i18n/README.es.md)
 
-Ruĝa kaj nigra temo kun libertaj simboloj por la labortablo-programo Claude Desktop.
-Nelicenciita de Anthropic, sen spurado, sen eksteraj petoj.
+Ruĝa kaj nigra temo kun libertaj simboloj por la seancoj de Claude Code en la labortablo-programo Claude Desktop.
+Mod de Claude Code, nelicenciita de Anthropic, sen spurado, sen eksteraj petoj.
 
 ## Rapida komenco
 
 ```bash
-git clone https://github.com/AnARCHIS12/claude-desktop-rouge-noir.git && cd claude-desktop-rouge-noir && ./scripts/install.sh
+claude plugin marketplace add AnARCHIS12/claude-desktop-rouge-noir && claude plugin install rouge-noir@claude-desktop-rouge-noir --scope user
 ```
 
-Poste tute fermu Claude Desktop kaj remalfermu ĝin per la aplikaĵa menuo (ne per terminalo).
+Poste komencu novan seancon de Claude Code. En Claude Desktop, kie `/plugin` ne funkcias: alklaku `+` apud la mesaĝa kampo, poste Plugins, Add marketplace kun `AnARCHIS12/claude-desktop-rouge-noir`, kaj Add plugin.
 
 ## Funkcioj
 
 | Funkcio | Priskribo |
 | --- | --- |
-| Nigra fono | Paĝo, flanka strio kaj paneloj en profunda nigro |
-| Ruĝaj akcentoj | Butonoj, elekto, kursoro, ŝovstrioj (`#be1e1e`) |
-| Diagonala strio | Ruĝa kaj nigra diagonalo supre de la fenestro |
-| Cirkla A | Diskreta cirkla A malsupre dekstre |
-| Forigo | `./scripts/uninstall.sh` restarigas la originalan aspekton |
+| Ruĝe tinktitaj nigroj | Paĝo, flanka strio kaj paneloj en profunda nigro kun ruĝa nuanco |
+| Ruĝa akcento | Elektoj, ligiloj kaj elstaraĵoj (`#d42a2a`, `#be1e1e`); verdo restas rezervita al statoj |
+| Ruĝaj titoloj kaj bordoj | Titoloj de mesaĝoj, mesaĝoj de la uzanto kaj ilo-linioj |
+| Diagonala strio | Ruĝa kaj nigra diagonalo supre, granda ruĝa diagonalo maldekstre |
+| Cirkla A | Cirkla A en la fono, videbla tra la paneloj |
 
 ## Kongruo
 
 | Sistemo | Stato |
 | --- | --- |
-| Linukso (Fedora, COSMIC) | Provita instalado, bildo ankoraŭ ne konfirmita |
-| Windows, macOS | Ne subtenata de ĉi tiu skripto |
+| Claude Code 2.1.330 aŭ pli nova, en Claude Desktop 6.x (Linukso, Fedora, COSMIC) | Provita; la vidiĝo en nova seanco ankoraŭ ne konfirmita |
+| Windows, macOS | Ne provita |
+| Konversacioj de claude.ai | Ne kovritaj: la mod koloras la seancojn de Claude Code |
 
-> Neoficiala metodo: ĝi uzas la kromaĵan fakon de React DevTools kaj la variablon `REACT_PROFILE=1`. Ĝisdatigo de Claude Desktop povas rompi ĝin.
+> La programara interfaco de la modoj estas en frua alirebleco kaj povas ŝanĝiĝi inter versioj.
+
+## Ĝisdatigo kaj forigo
+
+```bash
+claude plugin update rouge-noir@claude-desktop-rouge-noir
+```
+
+```bash
+claude plugin uninstall rouge-noir@claude-desktop-rouge-noir
+```
+
+## Kial la metodo ŝanĝiĝis
+
+La versio 0.1.0 estis CSS-ekstensio, kiun Claude Desktop ŝargis per la ilo React DevTools. Ekde Claude Desktop 6.28899.6 tiu ŝargilo ne plu ekzistas, do la ekstensio ne plu funkcias. La nova metodo uzas la oficialan temo-interfacon de Claude Code (`$.theme.set`), kiu pluvivas la ĝisdatigojn pli bone. La malnova stato restas en la etikedo `v0.1.0`.
 
 ## Kiel ĝi funkcias
 
-`scripts/install.sh` kopias `extension/` en `~/.config/Claude/extensions/<id>/` kaj kreas uzantan lanĉilon `~/.local/share/applications/com.anthropic.Claude.desktop`, kiu startigas la programon kun `REACT_PROFILE=1`. La ekstensio injektas CSS, kiu superregas la `--cds-*` kolorvariablojn.
+`hooks/register.tsx` kalkulas la paletron per `hooks/make-colors.js` kaj sendas ĝin per `$.theme.set` je la komenco de ĉiu seanco; ĝi ankaŭ desegnas la fonon (diagonalo kaj cirkla A) per vektora SVG. `hooks/make-colors.js` venas de la iloj liveritaj kun Claude Code kaj restas sub ties licenco.
 
 ## Strukturo
 
 ```text
-extension/   manifest.json, theme.js (CSS injektita)
-scripts/     install.sh, uninstall.sh
-docs/        tradukoj kaj bildoj
+.claude-plugin/   plugin.json, marketplace.json
+hooks/            register.tsx, make-colors.js, make-colors.d.ts
+docs/             tradukoj kaj bildoj
 ```
 
 ## Kontribui

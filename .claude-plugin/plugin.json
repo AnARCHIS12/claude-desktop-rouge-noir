@@ -1,0 +1,9 @@
+{
+  "name": "rouge-noir",
+  "version": "0.3.0",
+  "description": "Theme rouge et noir libertaire pour les sessions Claude Code de Claude Desktop (diagonale rouge et noire, A cercle).",
+  "author": { "name": "AnARCHIS12" },
+  "license": "MIT",
+  "repository": "https://github.com/AnARCHIS12/claude-desktop-rouge-noir",
+  "keywords": ["theme", "rouge-noir", "libertaire", "claude-desktop"]
+}

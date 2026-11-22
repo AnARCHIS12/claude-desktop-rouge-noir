@@ -3,51 +3,66 @@
 <p align="center"><img src="../assets/logo.svg" alt="Logo" width="96"></p>
 
 <p align="center">
-  <img src="../assets/badge-status.svg" alt="status"> <img src="../assets/badge-version.svg" alt="version"> <img src="../assets/badge-license.svg" alt="license"> <img src="../assets/badge-compat.svg" alt="compat">
+  <img src="../assets/badge-status.svg" alt="statut"> <img src="../assets/badge-version.svg" alt="version"> <img src="../assets/badge-license.svg" alt="licence"> <img src="../assets/badge-compat.svg" alt="compatibilité">
 </p>
 
-<p align="center"><a href="../../README.md">Esperanto</a> · <a href="README.fr.md">Français</a> · <a href="README.en.md">English</a> · <a href="README.es.md">Español</a></p>
+[Esperanto](../../README.md) · **Français** · [English](README.en.md) · [Español](README.es.md)
 
-Thème rouge et noir aux symboles libertaires pour l'application Claude Desktop.
-Non affilié à Anthropic, sans pistage, sans requête externe.
+Thème rouge et noir aux symboles libertaires pour les sessions Claude Code de l'application de bureau Claude Desktop.
+Mod Claude Code, non affilié à Anthropic, sans pistage, sans requête externe.
 
 ## Démarrage rapide
 
 ```bash
-git clone https://github.com/AnARCHIS12/claude-desktop-rouge-noir.git && cd claude-desktop-rouge-noir && ./scripts/install.sh
+claude plugin marketplace add AnARCHIS12/claude-desktop-rouge-noir && claude plugin install rouge-noir@claude-desktop-rouge-noir --scope user
 ```
 
-Fermez ensuite Claude Desktop complètement, puis relancez-le depuis le menu des applications (pas depuis un terminal).
+Démarrez ensuite une nouvelle session Claude Code. Dans Claude Desktop, où `/plugin` ne fonctionne pas : cliquez sur `+` à côté de la zone de saisie, puis Plugins, Add marketplace avec `AnARCHIS12/claude-desktop-rouge-noir`, puis Add plugin.
 
-## Fonctionnalités
+## Fonctions
 
-| Fonctionnalité | Description |
+| Fonction | Description |
 | --- | --- |
-| Fond noir | Page, barre latérale et panneaux en noir profond |
-| Accents rouges | Boutons, sélection, curseur, barres de défilement (`#be1e1e`) |
-| Liseré diagonal | Diagonale rouge et noir en haut de la fenêtre |
-| A cerclé | A cerclé discret en bas à droite |
-| Retrait | `./scripts/uninstall.sh` rétablit l'apparence d'origine |
+| Noirs teintés de rouge | Page, barre latérale et panneaux en noir profond à nuance rouge |
+| Accent rouge | Sélections, liens et mises en avant (`#d42a2a`, `#be1e1e`) ; le vert reste réservé aux états |
+| Titres et liserés rouges | Titres des messages, messages de la personne et lignes d'outils |
+| Diagonale | Frise diagonale rouge et noire en haut, grande diagonale rouge à gauche |
+| A cerclé | A cerclé en fond, visible à travers les panneaux |
 
 ## Compatibilité
 
 | Système | État |
 | --- | --- |
-| Linux (Fedora, COSMIC) | Installation essayée, rendu pas encore confirmé |
-| Windows, macOS | Non pris en charge par ce script |
+| Claude Code 2.1.330 ou plus récent, dans Claude Desktop 6.x (Linux, Fedora, COSMIC) | Testé ; l'affichage dans une nouvelle session n'est pas encore confirmé |
+| Windows, macOS | Non testé |
+| Conversations claude.ai | Non couvertes : le mod habille les sessions Claude Code |
 
-> Méthode non officielle : elle utilise l'emplacement d'extension de React DevTools et la variable `REACT_PROFILE=1`. Une mise à jour de Claude Desktop peut la casser.
+> L'interface de programmation des mods est en accès anticipé et peut changer d'une version à l'autre.
+
+## Mise à jour et désinstallation
+
+```bash
+claude plugin update rouge-noir@claude-desktop-rouge-noir
+```
+
+```bash
+claude plugin uninstall rouge-noir@claude-desktop-rouge-noir
+```
+
+## Pourquoi la méthode a changé
+
+La version 0.1.0 était une extension CSS que Claude Desktop chargeait par l'intermédiaire de l'outil React DevTools. Depuis Claude Desktop 6.28899.6, ce chargeur n'existe plus : l'extension ne fonctionne donc plus. La nouvelle méthode utilise l'interface de thème officielle de Claude Code (`$.theme.set`), qui résiste mieux aux mises à jour. L'ancien état reste disponible dans l'étiquette `v0.1.0`.
 
 ## Fonctionnement
 
-`scripts/install.sh` copie `extension/` dans `~/.config/Claude/extensions/<id>/` et crée un lanceur utilisateur `~/.local/share/applications/com.anthropic.Claude.desktop` qui démarre l'application avec `REACT_PROFILE=1`. L'extension injecte un CSS qui redéfinit les variables de couleur `--cds-*`.
+`hooks/register.tsx` calcule la palette avec `hooks/make-colors.js` et l'envoie par `$.theme.set` au début de chaque session ; il dessine aussi le fond (diagonale et A cerclé) en SVG vectoriel. `hooks/make-colors.js` vient des outils fournis avec Claude Code et reste sous leur licence.
 
-## Arborescence
+## Structure
 
 ```text
-extension/   manifest.json, theme.js (CSS injecté)
-scripts/     install.sh, uninstall.sh
-docs/        traductions et images
+.claude-plugin/   plugin.json, marketplace.json
+hooks/            register.tsx, make-colors.js, make-colors.d.ts
+docs/             traductions et images
 ```
 
 ## Contribuer
