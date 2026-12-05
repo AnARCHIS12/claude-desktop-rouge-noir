@@ -25,7 +25,8 @@ Después inicia una nueva sesión de Claude Code. En Claude Desktop, donde `/plu
 | --- | --- |
 | Negros teñidos de rojo | Página, barra lateral y paneles en negro profundo con matiz rojo |
 | Acento rojo | Selecciones, enlaces y resaltados (`#d42a2a`, `#be1e1e`); el verde queda reservado a los estados |
-| Títulos y bordes rojos | Títulos de los mensajes, mensajes de la persona y filas de herramientas |
+| Bordes rojos | Mensajes de la persona y filas de herramientas |
+| Tema persistente | Se vuelve a aplicar al reconectar, con cada mensaje y al final de cada respuesta |
 | Diagonal | Banda diagonal roja y negra arriba, gran diagonal roja a la izquierda |
 | A circulada | A circulada de fondo, visible a través de los paneles |
 
@@ -33,7 +34,7 @@ Después inicia una nueva sesión de Claude Code. En Claude Desktop, donde `/plu
 
 | Sistema | Estado |
 | --- | --- |
-| Claude Code 2.1.330 o posterior, en Claude Desktop 6.x (Linux, Fedora, COSMIC) | Probado; la visualización en una sesión nueva aún no está confirmada |
+| Claude Code 2.1.330 o posterior, en Claude Desktop 6.x (Linux, Fedora, COSMIC) | Probado y confirmado en pantalla |
 | Windows, macOS | No probado |
 | Conversaciones de claude.ai | No cubiertas: el mod viste las sesiones de Claude Code |
 
@@ -55,7 +56,7 @@ La versión 0.1.0 era una extensión CSS que Claude Desktop cargaba a través de
 
 ## Cómo funciona
 
-`hooks/register.tsx` calcula la paleta con `hooks/make-colors.js` y la envía con `$.theme.set` al inicio de cada sesión; también dibuja el fondo (diagonal y A circulada) en SVG vectorial. `hooks/make-colors.js` procede de las herramientas incluidas con Claude Code y sigue bajo su licencia.
+`hooks/register.tsx` calcula la paleta con `hooks/make-colors.js` y la envía con `$.theme.set` al inicio de cada sesión, y de nuevo al reconectar, con cada mensaje y al final de cada respuesta; también dibuja el fondo (diagonal y A circulada) en SVG vectorial. `hooks/make-colors.js` procede de las herramientas incluidas con Claude Code y sigue bajo su licencia.
 
 ## Estructura
 

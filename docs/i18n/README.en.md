@@ -25,7 +25,8 @@ Then start a new Claude Code session. In Claude Desktop, where `/plugin` does no
 | --- | --- |
 | Red-tinted blacks | Page, sidebar and panels in deep black with a red tint |
 | Red accent | Selections, links and highlights (`#d42a2a`, `#be1e1e`); green stays reserved for states |
-| Red headings and borders | Message headings, the person's messages and tool rows |
+| Red borders | The person's messages and tool rows |
+| Lasting theme | Set again on reattach, on each message and at the end of each reply |
 | Diagonal | Red and black diagonal band at the top, a large red diagonal on the left |
 | Circled A | Circled A in the background, visible through the panels |
 
@@ -33,7 +34,7 @@ Then start a new Claude Code session. In Claude Desktop, where `/plugin` does no
 
 | System | Status |
 | --- | --- |
-| Claude Code 2.1.330 or newer, in Claude Desktop 6.x (Linux, Fedora, COSMIC) | Tested; the display in a new session is not yet confirmed |
+| Claude Code 2.1.330 or newer, in Claude Desktop 6.x (Linux, Fedora, COSMIC) | Tested and confirmed on screen |
 | Windows, macOS | Not tested |
 | claude.ai conversations | Not covered: the mod themes Claude Code sessions |
 
@@ -55,7 +56,7 @@ Version 0.1.0 was a CSS extension that Claude Desktop loaded through the React D
 
 ## How it works
 
-`hooks/register.tsx` computes the palette with `hooks/make-colors.js` and sends it with `$.theme.set` at the start of every session; it also draws the background (diagonal and circled A) as vector SVG. `hooks/make-colors.js` comes from the tools shipped with Claude Code and stays under their license.
+`hooks/register.tsx` computes the palette with `hooks/make-colors.js` and sends it with `$.theme.set` at the start of every session, and again on reattach, on each message and at the end of each reply; it also draws the background (diagonal and circled A) as vector SVG. `hooks/make-colors.js` comes from the tools shipped with Claude Code and stays under their license.
 
 ## Layout
 

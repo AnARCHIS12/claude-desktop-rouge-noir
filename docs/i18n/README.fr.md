@@ -25,7 +25,8 @@ Démarrez ensuite une nouvelle session Claude Code. Dans Claude Desktop, où `/p
 | --- | --- |
 | Noirs teintés de rouge | Page, barre latérale et panneaux en noir profond à nuance rouge |
 | Accent rouge | Sélections, liens et mises en avant (`#d42a2a`, `#be1e1e`) ; le vert reste réservé aux états |
-| Titres et liserés rouges | Titres des messages, messages de la personne et lignes d'outils |
+| Liserés rouges | Messages de la personne et lignes d'outils |
+| Thème tenace | Reposé au rattachement, à chaque message et à la fin de chaque réponse |
 | Diagonale | Frise diagonale rouge et noire en haut, grande diagonale rouge à gauche |
 | A cerclé | A cerclé en fond, visible à travers les panneaux |
 
@@ -33,7 +34,7 @@ Démarrez ensuite une nouvelle session Claude Code. Dans Claude Desktop, où `/p
 
 | Système | État |
 | --- | --- |
-| Claude Code 2.1.330 ou plus récent, dans Claude Desktop 6.x (Linux, Fedora, COSMIC) | Testé ; l'affichage dans une nouvelle session n'est pas encore confirmé |
+| Claude Code 2.1.330 ou plus récent, dans Claude Desktop 6.x (Linux, Fedora, COSMIC) | Testé et confirmé à l'écran |
 | Windows, macOS | Non testé |
 | Conversations claude.ai | Non couvertes : le mod habille les sessions Claude Code |
 
@@ -55,7 +56,7 @@ La version 0.1.0 était une extension CSS que Claude Desktop chargeait par l'int
 
 ## Fonctionnement
 
-`hooks/register.tsx` calcule la palette avec `hooks/make-colors.js` et l'envoie par `$.theme.set` au début de chaque session ; il dessine aussi le fond (diagonale et A cerclé) en SVG vectoriel. `hooks/make-colors.js` vient des outils fournis avec Claude Code et reste sous leur licence.
+`hooks/register.tsx` calcule la palette avec `hooks/make-colors.js` et l'envoie par `$.theme.set` au début de chaque session, puis le repose au rattachement, à chaque message et à la fin de chaque réponse ; il dessine aussi le fond (diagonale et A cerclé) en SVG vectoriel. `hooks/make-colors.js` vient des outils fournis avec Claude Code et reste sous leur licence.
 
 ## Structure
 

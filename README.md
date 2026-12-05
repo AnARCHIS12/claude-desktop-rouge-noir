@@ -25,7 +25,8 @@ Poste komencu novan seancon de Claude Code. En Claude Desktop, kie `/plugin` ne 
 | --- | --- |
 | Ruĝe tinktitaj nigroj | Paĝo, flanka strio kaj paneloj en profunda nigro kun ruĝa nuanco |
 | Ruĝa akcento | Elektoj, ligiloj kaj elstaraĵoj (`#d42a2a`, `#be1e1e`); verdo restas rezervita al statoj |
-| Ruĝaj titoloj kaj bordoj | Titoloj de mesaĝoj, mesaĝoj de la uzanto kaj ilo-linioj |
+| Ruĝaj bordoj | Mesaĝoj de la uzanto kaj ilo-linioj |
+| Restanta temo | Remetata ĉe realligo, ĉe ĉiu mesaĝo kaj fine de ĉiu respondo |
 | Diagonala strio | Ruĝa kaj nigra diagonalo supre, granda ruĝa diagonalo maldekstre |
 | Cirkla A | Cirkla A en la fono, videbla tra la paneloj |
 
@@ -33,7 +34,7 @@ Poste komencu novan seancon de Claude Code. En Claude Desktop, kie `/plugin` ne 
 
 | Sistemo | Stato |
 | --- | --- |
-| Claude Code 2.1.330 aŭ pli nova, en Claude Desktop 6.x (Linukso, Fedora, COSMIC) | Provita; la vidiĝo en nova seanco ankoraŭ ne konfirmita |
+| Claude Code 2.1.330 aŭ pli nova, en Claude Desktop 6.x (Linukso, Fedora, COSMIC) | Provita kaj konfirmita sur ekrano |
 | Windows, macOS | Ne provita |
 | Konversacioj de claude.ai | Ne kovritaj: la mod koloras la seancojn de Claude Code |
 
@@ -55,7 +56,7 @@ La versio 0.1.0 estis CSS-ekstensio, kiun Claude Desktop ŝargis per la ilo Reac
 
 ## Kiel ĝi funkcias
 
-`hooks/register.tsx` kalkulas la paletron per `hooks/make-colors.js` kaj sendas ĝin per `$.theme.set` je la komenco de ĉiu seanco; ĝi ankaŭ desegnas la fonon (diagonalo kaj cirkla A) per vektora SVG. `hooks/make-colors.js` venas de la iloj liveritaj kun Claude Code kaj restas sub ties licenco.
+`hooks/register.tsx` kalkulas la paletron per `hooks/make-colors.js` kaj sendas ĝin per `$.theme.set` je la komenco de ĉiu seanco, kaj remetas ĝin ĉe realligo, ĉe ĉiu mesaĝo kaj fine de ĉiu respondo; ĝi ankaŭ desegnas la fonon (diagonalo kaj cirkla A) per vektora SVG. `hooks/make-colors.js` venas de la iloj liveritaj kun Claude Code kaj restas sub ties licenco.
 
 ## Strukturo
 

@@ -1,4 +1,4 @@
-import type { Register, ThemeSetArgs } from 'claude-code'
+import type { EngineInterface, Register, ThemeSetArgs } from 'claude-code'
 
 import { makeColors } from './make-colors.js'
 
@@ -6,7 +6,6 @@ import { makeColors } from './make-colors.js'
 // (#be1e1e et #d42a2a), vert reserve aux voyants d'etat, aucun bleu.
 const RED = '#be1e1e'
 const RED_HI = '#d42a2a'
-const RED_TEXT = '#ff5a5a'
 
 const { theme, problems } = makeColors({
   label: 'Rouge et noir',
@@ -53,7 +52,6 @@ const LOOK: ThemeSetArgs = {
     glass: { blur: 0, tint: '#0d0809', opacity: 0.7 },
   },
   style: {
-    Heading: { color: RED_TEXT },
     UserMessage: {
       backgroundColor: '#2a1013',
       borderColor: RED,
@@ -87,6 +85,17 @@ const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" pr
   </g>
 </svg>`
 
+// Repose le theme sans jamais faire echouer l'evenement qui l'a declenche.
+async function wear($: EngineInterface): Promise<void> {
+  try {
+    const set = await $.theme.set(LOOK)
+
+    $.ui.status(set.isDrawn ? undefined : set.reason)
+  } catch (error) {
+    $.ui.log(`rouge-noir : theme non pose (${String(error)})`)
+  }
+}
+
 export const register: Register = on => {
   on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
     if (e.surface !== 'desktop' && e.surface !== 'mobile') {
@@ -104,11 +113,29 @@ export const register: Register = on => {
     if (unpainted !== undefined) {
       $.ui.toast(unpainted)
     }
-    const set = await $.theme.set(LOOK)
+    await wear($)
 
-    if (!set.isDrawn) {
-      $.ui.status(set.reason)
-    }
+    return next(e)
+  })
+
+  // Un seul theme tient a la fois et l'application peut le perdre (client qui
+  // se rattache, session reprise) : on le repose a ces moments.
+  on('session.attach', async ($, e, next) => {
+    const result = await next(e)
+
+    await wear($)
+
+    return result
+  })
+
+  on('prompt.submit', async ($, e, next) => {
+    await wear($)
+
+    return next(e)
+  })
+
+  on('turn.complete', async ($, e, next) => {
+    await wear($)
 
     return next(e)
   })

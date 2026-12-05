@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1
+
+- eo: La temo ne plu malaperas: ĝi estas remetata kiam la programo realligiĝas al seanco, ĉe ĉiu mesaĝo kaj fine de ĉiu respondo. Titoloj konservas la koloron de la programo.
+- fr : Le thème ne saute plus : il est reposé quand l'application se rattache à une session, à chaque message et à la fin de chaque réponse. Les titres gardent la couleur de l'application.
+- en: The theme no longer drops: it is set again when the app reattaches to a session, on each message and at the end of each reply. Headings keep the app's own colour.
+- es: El tema ya no desaparece: se vuelve a aplicar cuando la aplicación se reconecta a una sesión, con cada mensaje y al final de cada respuesta. Los títulos conservan el color de la aplicación.
+
 ## 0.3.0
 
 - eo: Reverkita kiel mod de Claude Code (`$.theme.set`), kiu anstataŭas la CSS-ekstensiojn: ĝi denove funkcias post Claude Desktop 6.28899.6. Ruĝaj nigroj, ruĝa akcento, ruĝaj titoloj kaj randoj, diagonala strio kaj cirkla A en la fono. Instalado per `claude plugin`, por ĉiuj sesioj.
